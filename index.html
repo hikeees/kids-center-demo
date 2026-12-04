@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр «Совушка» — развитие детей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --ink: #232029;
+            --ink-soft: #5a5563;
+            --paper: #f6f3ee;
+            --card: #ffffff;
+            --accent: #3d5a80;
+            --accent-deep: #2e4460;
+            --warm: #c67b5c;
+            --mint: #b8d8c8;
+            --line: #e4ddd4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Prata', serif;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .wrap {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 1.5px;
+            background: var(--warm);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-solid {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-solid:hover {
+            background: var(--accent-deep);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            border-color: var(--ink);
+            color: var(--ink);
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        /* ---------- Шапка: меню по центру, логотип слева ---------- */
+        .top {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 50;
+            padding: 18px 0;
+            transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+        }
+
+        .top.stuck {
+            background: rgba(246, 243, 238, 0.92);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 1px 0 var(--line);
+            padding: 12px 0;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: 'Prata', serif;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Prata', serif;
+            font-size: 19px;
+            line-height: 1.1;
+        }
+
+        .brand-name small {
+            display: block;
+            font-family: 'Manrope', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-top: 3px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .menu a {
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--warm);
+            transition: width 0.3s ease;
+        }
+
+        .menu a:hover { color: var(--accent-deep); }
+        .menu a:hover::after { width: 100%; }
+
+        .top .btn {
+            padding: 12px 24px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* ---------- Первый экран: фото слева, текст справа ---------- */
+        .hero {
+            padding: 140px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -140px;
+            left: -180px;
+            width: 540px;
+            height: 540px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(184, 216, 200, 0.45), transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 64px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-photo { position: relative; order: 1; }
+
+        .photo-frame {
+            border-radius: 24px 24px 140px 140px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: var(--mint);
+            box-shadow: 0 40px 70px -30px rgba(35, 32, 41, 0.35);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-tag {
+            position: absolute;
+            right: -26px;
+            bottom: 48px;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 24px 50px -18px rgba(35, 32, 41, 0.28);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 250px;
+        }
+
+        .photo-tag i {
+            color: var(--warm);
+            font-size: 22px;
+        }
+
+        .photo-tag b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .photo-tag span {
+            font-size: 12px;
+            color: var(--ink-soft);
+        }
+
+        .hero-copy { order: 2; }
+
+        .hero h1 {
+            font-size: clamp(38px, 4.6vw, 62px);
+            margin-bottom: 26px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .hero h1 em::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 4px;
+            height: 8px;
+            background: rgba(184, 216, 200, 0.7);
+            z-index: -1;
+        }
+
+        .hero-lead {
+            font-size: 17px;
+            color: var(--ink-soft);
+            max-width: 470px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Полоса фактов под hero */
+        .facts-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin-top: 80px;
+        }
+
+        .fact {
+            background: var(--paper);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .fact b {
+            font-family: 'Prata', serif;
+            font-size: 38px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .fact span {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Появление при скролле ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ---------- Бегущая строка ---------- */
+        .ticker {
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0;
+            overflow: hidden;
+            background: var(--card);
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 56px;
+            width: max-content;
+            animation: slide 32s linear infinite;
+            font-family: 'Prata', serif;
+            font-size: 17px;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .ticker-track span {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+        }
+
+        .ticker-track i {
+            color: var(--warm);
+            font-size: 10px;
+        }
+
+        @keyframes slide {
+            to { transform: translateX(-50%); }
+        }
+
+        /* ---------- Секции ---------- */
+        .section { padding: 96px 0; }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 48px;
+            align-items: end;
+            margin-bottom: 52px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(30px, 3.4vw, 46px);
+        }
+
+        .section-head p {
+            color: var(--ink-soft);
+            font-size: 16px;
+            max-width: 430px;
+            padding-bottom: 6px;
+        }
+
+        /* ---------- Программы: вертикальный список слева + сетка справа ---------- */
+        .programs-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .programs-intro {
+            position: sticky;
+            top: 110px;
+        }
+
+        .programs-intro h2 {
+            font-size: clamp(28px, 3vw, 40px);
+            margin-bottom: 20px;
+        }
+
+        .programs-intro p {
+            color: var(--ink-soft);
+            font-size: 15.5px;
+            max-width: 340px;
+            margin-bottom: 28px;
+        }
+
+        .programs-list {
+            display: grid;
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .program-row {
+            background: var(--card);
+            padding: 26px 28px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: background 0.3s ease;
+            position: relative;
+        }
+
+        .program-row:hover { background: #fffdfa; }
+
+        .program-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--warm);
+            transition: width 0.3s ease;
+        }
+
+        .program-row:hover::before { width: 3px; }
+
+        .program-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--paper);
+            display: grid;
+            place-items: center;
+            color: var(--accent-deep);
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .program-row h3 {
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        .program-row p {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            line-height: 1.5;
+        }
+
+        .program-age {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--warm);
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+        }
+
+        /* ---------- О центре: текст слева, фото справа ---------- */
+        .about {
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 5 / 6;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-copy h2 {
+            font-size: clamp(28px, 3vw, 42px);
+            margin-bottom: 24px;
+        }
+
+        .about-copy > p {
+            color: var(--ink-soft);
+            font-size: 16px;
+            margin-bottom: 34px;
+            max-width: 480px;
+        }
+
+        .pillars { display: grid; gap: 22px; }
+
+        .pillar {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .pillar-num {
+            font-family: 'Prata', serif;
+            font-size: 14px;
+            color: var(--warm);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .pillar b {
+            display: block;
+            font-size: 15.5px;
+            margin-bottom: 4px;
+        }
+
+        .pillar span {
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Отзывы: 2 колонки с крупным акцентом ---------- */
+        .quotes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .quote {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 38px 34px;
+            position: relative;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .quote:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 26px 50px -28px rgba(35, 32, 41, 0.22);
+        }
+
+        .quote-mark {
+            font-family: 'Prata', serif;
+            font-size: 64px;
+            line-height: 0.6;
+            color: var(--mint);
+            margin-bottom: 22px;
+        }
+
+        .quote p {
+            font-size: 16px;
+            color: #3d3944;
+            margin-bottom: 26px;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--paper);
+            display: grid;
+            place-items: center;
+            font-family: 'Prata', serif;
+            color: var(--accent-deep);
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .quote-author b {
+            display: block;
+            font-size: 14px;
+        }
+
+        .quote-author span {
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Запись: текст и контакты слева, форма справа ---------- */
+        .booking {
+            background: var(--accent-deep);
+            color: var(--paper);
+            border-radius: 28px;
+            padding: 72px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking::before {
+            content: '';
+            position: absolute;
+            right: -120px;
+            bottom: -160px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 1px solid rgba(251, 247, 241, 0.12);
+        }
+
+        .booking::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            bottom: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 1px solid rgba(251, 247, 241, 0.08);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 64px;
+            position: relative;
+            z-index: 1;
+            align-items: start;
+        }
+
+        .booking .eyebrow { color: var(--mint); }
+        .booking .eyebrow::before { background: var(--mint); }
+
+        .booking h2 {
+            font-size: clamp(28px, 3.2vw, 44px);
+            margin-bottom: 20px;
+        }
+
+        .booking-lead {
+            color: rgba(251, 247, 241, 0.7);
+            font-size: 15.5px;
+            margin-bottom: 38px;
+            max-width: 400px;
+        }
+
+        .contact-lines {
+            display: grid;
+            gap: 16px;
+            font-size: 14.5px;
+        }
+
+        .contact-lines a,
+        .contact-lines span {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(251, 247, 241, 0.9);
+            transition: color 0.2s;
+        }
+
+        .contact-lines a:hover { color: var(--mint); }
+
+        .contact-lines i {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(251, 247, 241, 0.08);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            color: var(--mint);
+            flex-shrink: 0;
+        }
+
+        .form {
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 18px;
+            padding: 40px 38px;
+        }
+
+        .form-title {
+            font-family: 'Prata', serif;
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .form-sub {
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 28px;
+        }
+
+        .field { margin-bottom: 18px; }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--line);
+            border-radius: 8px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+            background: var(--card);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus { border-color: var(--accent); }
+
+        .field input::placeholder { color: #b3ab9e; }
+
+        .form .btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 16px;
+        }
+
+        .form-foot {
+            font-size: 11.5px;
+            color: #a49c90;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.5;
+        }
+
+        /* ---------- Подвал ---------- */
+        .foot {
+            border-top: 1px solid var(--line);
+            padding: 56px 0 32px;
+            margin-top: 20px;
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 44px;
+        }
+
+        .foot p {
+            font-size: 14px;
+            color: var(--ink-soft);
+            max-width: 300px;
+            margin-top: 16px;
+        }
+
+        .foot h5 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .foot ul {
+            list-style: none;
+            display: grid;
+            gap: 11px;
+        }
+
+        .foot ul a,
+        .foot ul span {
+            font-size: 14px;
+            color: var(--ink-soft);
+            transition: color 0.2s;
+        }
+
+        .foot ul a:hover { color: var(--accent-deep); }
+
+        .foot-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            color: #9a9285;
+        }
+
+        /* ---------- Адаптив ---------- */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .about-grid,
+            .booking-grid,
+            .programs-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero { padding-top: 130px; }
+            .hero-photo { max-width: 440px; order: 2; }
+            .hero-copy { order: 1; }
+
+            .programs-intro { position: static; }
+
+            .section-head {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .booking { padding: 56px 40px; }
+            .menu { display: none; }
+        }
+
+        @media (max-width: 680px) {
+            .wrap { width: calc(100% - 32px); }
+            .section { padding: 68px 0; }
+            .hero { padding: 118px 0 0; }
+
+            .facts-bar {
+                grid-template-columns: 1fr;
+                margin-top: 56px;
+            }
+
+            .fact {
+                padding: 24px 20px;
+                flex-direction: row;
+                align-items: baseline;
+                justify-content: space-between;
+            }
+
+            .fact b { font-size: 30px; }
+
+            .quotes { grid-template-columns: 1fr; }
+
+            .program-row {
+                grid-template-columns: auto 1fr;
+                gap: 14px;
+            }
+
+            .program-age {
+                grid-column: 2;
+            }
+
+            .booking {
+                padding: 44px 24px;
+                border-radius: 20px;
+            }
+
+            .form { padding: 30px 22px; }
+
+            .photo-tag {
+                right: 12px;
+                bottom: 16px;
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .top .btn { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top" id="top">
+        <div class="wrap top-row">
+            <a href="#" class="brand">
+                <span class="brand-mark">С</span>
+                <span class="brand-name">Совушка<small>детский центр</small></span>
+            </a>
+            <nav class="menu">
+                <a href="#programs">Программы</a>
+                <a href="#about">О центре</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#booking">Запись</a>
+            </nav>
+            <a href="#booking" class="btn btn-solid">Записаться</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Первый экран: фото слева, текст справа -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-photo reveal">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900&q=80" alt="Дети занимаются в центре развития">
+                    </div>
+                    <div class="photo-tag">
+                        <i class="fas fa-shield-heart"></i>
+                        <div>
+                            <b>Индивидуальный подход</b>
+                            <span>внимание каждому</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-copy">
+                    <span class="eyebrow">Центр развития детей</span>
+                    <h1>Помогаем детям быть <em>успешнее</em> в школе</h1>
+                    <p class="hero-lead">Подготовка к школе, нейроупражнения, сопровождение в учёбе, логопед, психолог и мастер-классы. Бережный подход и внимание к каждому ребёнку.</p>
+                    <div class="hero-actions">
+                        <a href="#booking" class="btn btn-solid">Записаться на занятие <i class="fas fa-arrow-right"></i></a>
+                        <a href="#programs" class="btn btn-ghost">Смотреть программы</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wrap">
+                <div class="facts-bar reveal">
+                    <div class="fact">
+                        <b>6</b>
+                        <span>направлений развития</span>
+                    </div>
+                    <div class="fact">
+                        <b>8+</b>
+                        <span>лет опыта педагогов</span>
+                    </div>
+                    <div class="fact">
+                        <b>480+</b>
+                        <span>детей занимаются</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Подготовка к школе <i class="fas fa-circle"></i> Нейроупражнения <i class="fas fa-circle"></i> Сопровождение <i class="fas fa-circle"></i> Логопед <i class="fas fa-circle"></i> Психолог <i class="fas fa-circle"></i> Мастер-классы <i class="fas fa-circle"></i></span>
+                <span>Подготовка к школе <i class="fas fa-circle"></i> Нейроупражнения <i class="fas fa-circle"></i> Сопровождение <i class="fas fa-circle"></i> Логопед <i class="fas fa-circle"></i> Психолог <i class="fas fa-circle"></i> Мастер-классы <i class="fas fa-circle"></i></span>
+            </div>
+        </div>
+
+        <!-- Программы: заголовок слева (sticky), список справа -->
+        <section class="section" id="programs">
+            <div class="wrap">
+                <div class="programs-layout">
+                    <div class="programs-intro reveal">
+                        <span class="eyebrow">Направления</span>
+                        <h2>Программы для развития и роста</h2>
+                        <p>Каждое занятие строится так, чтобы ребёнок уходил с маленьким результатом и желанием вернуться.</p>
+                        <a href="#booking" class="btn btn-ghost">Подобрать программу</a>
+                    </div>
+
+                    <div class="programs-list reveal">
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-pencil"></i></div>
+                            <div>
+                                <h3>Подготовка к школе</h3>
+                                <p>Увлекательный старт в мир знаний: счёт, письмо, чтение и уверенность в себе.</p>
+                            </div>
+                            <span class="program-age">5–7 лет</span>
+                        </article>
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-brain"></i></div>
+                            <div>
+                                <h3>Нейроупражнения</h3>
+                                <p>Тренируем мозг через игру и движение: внимание, память, координация.</p>
+                            </div>
+                            <span class="program-age">4–10 лет</span>
+                        </article>
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-book-open"></i></div>
+                            <div>
+                                <h3>Сопровождение</h3>
+                                <p>Помощь в уроках и лёгкое освоение школьных тем без лишнего стресса.</p>
+                            </div>
+                            <span class="program-age">7–10 лет</span>
+                        </article>
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-comment-dots"></i></div>
+                            <div>
+                                <h3>Логопед</h3>
+                                <p>Коррекция звукопроизношения и развитие речи — уверенность в общении.</p>
+                            </div>
+                            <span class="program-age">3–9 лет</span>
+                        </article>
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h3>Психолог</h3>
+                                <p>Бережное развитие личности и эмоций, поддержка и раскрытие потенциала.</p>
+                            </div>
+                            <span class="program-age">4–10 лет</span>
+                        </article>
+                        <article class="program-row">
+                            <div class="program-icon"><i class="fas fa-palette"></i></div>
+                            <div>
+                                <h3>Мастер-классы</h3>
+                                <p>Рисование и творчество: воображение, моторика и радость от результата.</p>
+                            </div>
+                            <span class="program-age">4–10 лет</span>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О центре: текст слева, фото справа -->
+        <section class="section about" id="about">
+            <div class="wrap about-grid">
+                <div class="about-copy reveal">
+                    <span class="eyebrow">О центре</span>
+                    <h2>Пространство для развития и роста</h2>
+                    <p>«Совушка» — это центр, где дети учатся с интересом, а родители получают обратную связь. Мы не гонимся за результатом любой ценой: сначала интерес ребёнка, потом навык.</p>
+                    <div class="pillars">
+                        <div class="pillar">
+                            <span class="pillar-num">01</span>
+                            <div>
+                                <b>Индивидуальный подход</b>
+                                <span>Педагог видит и поддерживает каждого ребёнка.</span>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-num">02</span>
+                            <div>
+                                <b>Опытные специалисты</b>
+                                <span>Педагоги с профильным образованием и стажем от 8 лет.</span>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-num">03</span>
+                            <div>
+                                <b>Обратная связь родителям</b>
+                                <span>Регулярные отчёты о динамике и зонах роста.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img reveal">
+                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=900&q=80" alt="Пространство центра развития">
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы: 2 колонки -->
+        <section class="section" id="reviews">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="eyebrow">Отзывы</span>
+                        <h2>Что говорят родители</h2>
+                    </div>
+                    <p>Небольшая подборка отзывов из нашей книги гостей.</p>
+                </div>
+                <div class="quotes reveal">
+                    <article class="quote">
+                        <div class="quote-mark">“</div>
+                        <p>Ходим на подготовку к школе. Ребёнок начал читать сам, без ежевечерних скандалов над букварём. Педагог умеет превратить занятие в игру.</p>
+                        <div class="quote-author">
+                            <span class="avatar">Е</span>
+                            <div>
+                                <b>Елена П.</b>
+                                <span>мама Лёши, 6 лет</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="quote">
+                        <div class="quote-mark">“</div>
+                        <p>Пришли к логопеду с «кашей» во рту. За три месяца — чистые звуки и, что важнее, дочь перестала стесняться говорить.</p>
+                        <div class="quote-author">
+                            <span class="avatar">Н</span>
+                            <div>
+                                <b>Наталья В.</b>
+                                <span>мама Алисы, 5 лет</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="quote">
+                        <div class="quote-mark">“</div>
+                        <p>Мастер-классы — наше любимое место. Каждую неделю новый материал, новые техники. Ребёнок не боится пробовать.</p>
+                        <div class="quote-author">
+                            <span class="avatar">К</span>
+                            <div>
+                                <b>Кирилл и Анна</b>
+                                <span>родители Миши, 4 года</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="quote">
+                        <div class="quote-mark">“</div>
+                        <p>Нейроупражнения помогли сыну стать внимательнее. Педагоги всегда на связи и всё помнят.</p>
+                        <div class="quote-author">
+                            <span class="avatar">М</span>
+                            <div>
+                                <b>Мария Д.</b>
+                                <span>мама Платона, 7 лет</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Запись: текст и контакты слева, форма справа -->
+        <section class="section" id="booking" style="padding-top: 0;">
+            <div class="wrap">
+                <div class="booking reveal">
+                    <div class="booking-grid">
+                        <div>
+                            <span class="eyebrow">Онлайн-запись</span>
+                            <h2>Запишите ребёнка на занятие</h2>
+                            <p class="booking-lead">Оставьте заявку — администратор перезвонит в течение рабочего дня, расскажет о программах и подберёт удобное время.</p>
+                            <div class="contact-lines">
+                                <a href="tel:+70000000000"><i class="fas fa-phone"></i> +7 (000) 000-00-00</a>
+                                <a href="mailto:hello@sovushka.ru"><i class="fas fa-envelope"></i> hello@sovushka.ru</a>
+                                <span><i class="fas fa-location-dot"></i> г. Москва, ул. Примерная, 10</span>
+                                <span><i class="fas fa-clock"></i> Пн–Пт 8:00–20:00, Сб 9:00–15:00</span>
+                            </div>
+                        </div>
+                        <form class="form" id="bookingForm" novalidate>
+                            <div class="form-title">Заявка на занятие</div>
+                            <div class="form-sub">Это бесплатно и ни к чему не обязывает</div>
+                            <div class="field">
+                                <label for="parentName">Имя родителя</label>
+                                <input type="text" id="parentName" name="parentName" placeholder="Как к вам обращаться" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+                            </div>
+                            <div class="field">
+                                <label for="program">Направление</label>
+                                <select id="program" name="program" required>
+                                    <option value="" disabled selected>Выберите программу</option>
+                                    <option>Подготовка к школе</option>
+                                    <option>Нейроупражнения</option>
+                                    <option>Сопровождение</option>
+                                    <option>Логопед</option>
+                                    <option>Психолог</option>
+                                    <option>Мастер-классы</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="childInfo">Имя и возраст ребёнка</label>
+                                <input type="text" id="childInfo" name="childInfo" placeholder="Например: Соня, 5 лет">
+                            </div>
+                            <button type="submit" class="btn btn-solid">Отправить заявку</button>
+                            <div class="form-foot">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="foot">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="#" class="brand">
+                        <span class="brand-mark">С</span>
+                        <span class="brand-name">Совушка<small>детский центр</small></span>
+                    </a>
+                    <p>Центр развития для детей. Помогаем быть успешнее в школе.</p>
+                </div>
+                <div>
+                    <h5>Центр</h5>
+                    <ul>
+                        <li><a href="#programs">Программы</a></li>
+                        <li><a href="#about">О центре</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#booking">Запись</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Контакты</h5>
+                    <ul>
+                        <li><a href="tel:++79189462580">+7 918 946 25 80</a></li>
+                        <li><a href="mailto:hello@sovushka.ru">hello@sovushka.ru</a></li>
+                        <li><span>ул. Энгельса, 59/1</span></li>
+                        <li><span>Пн–Пт 8:00–20:00</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2025 Центр «Совушка»</span>
+                <span>Развитие, обучение, поддержка</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('top');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('stuck', window.scrollY > 24);
+        }, { passive: true });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        const form = document.getElementById('bookingForm');
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = form.parentName.value.trim();
+            const phone = form.phone.value.trim();
+            const program = form.program.value;
+
+            if (!name || !phone || !program) {
+                alert('Заполните, пожалуйста, имя, телефон и выберите направление.');
+                return;
+            }
+
+            const button = form.querySelector('button[type="submit"]');
+            button.textContent = 'Заявка отправлена';
+            button.disabled = true;
+            button.style.background = '#4a9d7a';
+
+            setTimeout(() => {
+                button.textContent = 'Отправить заявку';
+                button.disabled = false;
+                button.style.background = '';
+                form.reset();
+            }, 3200);
+        });
+    </script>
+
+</body>
+</html>
